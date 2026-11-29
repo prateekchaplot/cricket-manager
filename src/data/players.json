@@ -1,0 +1,88 @@
+{
+  "age": { "min": 18, "max": 35 },
+  "roleDistribution": [
+    "batter",
+    "batter",
+    "batter",
+    "batter",
+    "batter",
+    "bowler",
+    "bowler",
+    "bowler",
+    "bowler",
+    "bowler",
+    "all-rounder",
+    "all-rounder",
+    "all-rounder",
+    "wicketkeeper",
+    "wicketkeeper"
+  ],
+  "roleProfiles": {
+    "batter": {
+      "batting": [58, 86],
+      "bowling": [22, 48],
+      "fielding": [42, 72],
+      "fitness": [55, 85],
+      "form": [45, 80],
+      "potential": [55, 90]
+    },
+    "bowler": {
+      "batting": [24, 50],
+      "bowling": [60, 88],
+      "fielding": [42, 72],
+      "fitness": [55, 85],
+      "form": [45, 80],
+      "potential": [55, 90]
+    },
+    "all-rounder": {
+      "batting": [50, 75],
+      "bowling": [50, 75],
+      "fielding": [48, 78],
+      "fitness": [58, 88],
+      "form": [45, 80],
+      "potential": [60, 92]
+    },
+    "wicketkeeper": {
+      "batting": [45, 72],
+      "bowling": [20, 40],
+      "fielding": [65, 90],
+      "fitness": [55, 85],
+      "form": [45, 80],
+      "potential": [55, 88]
+    }
+  },
+  "regions": {
+    "coastal": {
+      "firstNames": ["Aran", "Bennett", "Caleb", "Dorian", "Ellis", "Finlay", "Gareth", "Hugo"],
+      "lastNames": ["Barnes", "Cole", "Dawson", "Ellery", "Foster", "Hart", "Marsh", "Pike"]
+    },
+    "highland": {
+      "firstNames": ["Alastair", "Brodie", "Calum", "Duncan", "Ewan", "Fergus", "Gordon", "Iain"],
+      "lastNames": ["Campbell", "Fraser", "Gordon", "MacLeod", "Murray", "Ross", "Stewart", "Sutherland"]
+    },
+    "riverside": {
+      "firstNames": ["Adrian", "Boris", "Cyril", "Dmitri", "Emil", "Grigor", "Ivan", "Lev"],
+      "lastNames": ["Alexeev", "Borisov", "Dmitriev", "Ivanov", "Morozov", "Petrov", "Sokolov", "Volkov"]
+    },
+    "desert": {
+      "firstNames": ["Amir", "Bilal", "Farid", "Hassan", "Karim", "Nadir", "Omar", "Rashid"],
+      "lastNames": ["Al-Farsi", "Al-Harbi", "Al-Masri", "Al-Sayed", "Bakr", "Haddad", "Nasser", "Rahman"]
+    },
+    "metro": {
+      "firstNames": ["Aaron", "Brandon", "Curtis", "Devon", "Elijah", "Franklin", "Gideon", "Howard"],
+      "lastNames": ["Bailey", "Carter", "Dixon", "Edwards", "Freeman", "Harris", "Jensen", "Walker"]
+    },
+    "valley": {
+      "firstNames": ["Arjun", "Bharat", "Chirag", "Deepak", "Gaurav", "Harish", "Ishan", "Karan"],
+      "lastNames": ["Chauhan", "Desai", "Iyer", "Joshi", "Mehta", "Patel", "Sharma", "Verma"]
+    },
+    "forest": {
+      "firstNames": ["Callum", "Dylan", "Evan", "Griffin", "Liam", "Morgan", "Owen", "Rhys"],
+      "lastNames": ["Abrahams", "Bowen", "Davies", "Edwards", "Evans", "Morgan", "Price", "Rees"]
+    },
+    "island": {
+      "firstNames": ["Antonio", "Bruno", "Carlos", "Diego", "Emilio", "Felipe", "Gustavo", "Hugo"],
+      "lastNames": ["Alvarez", "Costa", "Duarte", "Ferreira", "Lima", "Moreno", "Pereira", "Ramos"]
+    }
+  }
+}

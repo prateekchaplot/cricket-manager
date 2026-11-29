@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] Given the same seed, creating a new game produces the same eight Teams, Squads and Fixtures every time.
-- [ ] Each Team has roughly fifteen Players; each Player has a Role, an Age and Batting, Bowling, Fielding, Fitness, Form and Potential Attributes.
-- [ ] Every Team has fourteen Fixtures in the Season, two against each of the other seven Teams.
-- [ ] The Manager can choose which Team they control and can see that Team's current Fixture and full fixture list.
-- [ ] After a browser reload, the Season, Teams and Fixtures are intact.
-- [ ] Teams and Players come from data rather than hardcoded constants, per ADR-0001.
-- [ ] Exactly one Team is Manager-controlled; the other seven are AI-controlled.
+- [x] Given the same seed, creating a new game produces the same eight Teams, Squads and Fixtures every time.
+- [x] Each Team has roughly fifteen Players; each Player has a Role, an Age and Batting, Bowling, Fielding, Fitness, Form and Potential Attributes.
+- [x] Every Team has fourteen Fixtures in the Season, two against each of the other seven Teams.
+- [x] The Manager can choose which Team they control and can see that Team's current Fixture and full fixture list.
+- [x] After a browser reload, the Season, Teams and Fixtures are intact.
+- [x] Teams and Players come from data rather than hardcoded constants, per ADR-0001.
+- [x] Exactly one Team is Manager-controlled; the other seven are AI-controlled.

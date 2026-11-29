@@ -1,0 +1,58 @@
+[
+  {
+    "id": "northshore-niners",
+    "name": "Northshore Niners",
+    "shortName": "NSN",
+    "colour": "#2563eb",
+    "region": "coastal"
+  },
+  {
+    "id": "highland-hawks",
+    "name": "Highland Hawks",
+    "shortName": "HHW",
+    "colour": "#dc2626",
+    "region": "highland"
+  },
+  {
+    "id": "riverside-rangers",
+    "name": "Riverside Rangers",
+    "shortName": "RVR",
+    "colour": "#059669",
+    "region": "riverside"
+  },
+  {
+    "id": "desert-dynamos",
+    "name": "Desert Dynamos",
+    "shortName": "DDY",
+    "colour": "#d97706",
+    "region": "desert"
+  },
+  {
+    "id": "metro-mavericks",
+    "name": "Metro Mavericks",
+    "shortName": "MVM",
+    "colour": "#7c3aed",
+    "region": "metro"
+  },
+  {
+    "id": "valley-vipers",
+    "name": "Valley Vipers",
+    "shortName": "VVP",
+    "colour": "#0891b2",
+    "region": "valley"
+  },
+  {
+    "id": "forest-falcons",
+    "name": "Forest Falcons",
+    "shortName": "FFL",
+    "colour": "#65a30d",
+    "region": "forest"
+  },
+  {
+    "id": "island-invincibles",
+    "name": "Island Invincibles",
+    "shortName": "ISI",
+    "colour": "#db2777",
+    "region": "island"
+  }
+]
