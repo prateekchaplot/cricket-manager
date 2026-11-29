@@ -1,6 +1,8 @@
 import type {
   Decisions,
   Fixture,
+  LeagueTableRow,
+  ManagerSeasonSummary,
   MatchSummary,
   Result,
   Season,
@@ -8,16 +10,21 @@ import type {
   TrainingFocus,
 } from '../domain/types'
 import { chooseAiDecisions } from './ai'
-import { validateDecisionsForTeam } from './decisions'
+import {
+  getDecisions,
+  submitDecisions as recordDecisions,
+  validateDecisionsForTeam,
+} from './decisions'
 import { developSquads } from './development'
 import type { MatchContext } from './development'
 import { generateFixtures, generateSquad, listTeams } from './generateSeason'
+import { getLeagueTable } from './leagueTable'
 import { createRng } from './rng'
 import { simulateMatch } from './simulation'
 
 export { listTeams } from './generateSeason'
-export { getDecisions, submitDecisions } from './decisions'
-export { getLeagueTable } from './leagueTable'
+export { getDecisions }
+export { getLeagueTable }
 
 export function createGame(seed: string, managerTeamId: string): Season {
   if (!seed.trim()) {
@@ -66,6 +73,54 @@ export function getCurrentFixture(season: Season): Fixture | undefined {
   )
 }
 
+/** The Season ends only once every Match has been played. */
+export function isSeasonComplete(season: Season): boolean {
+  return (
+    season.fixtures.length > 0 &&
+    season.fixtures.every((fixture) => fixture.summary !== undefined)
+  )
+}
+
+/** Decisions are locked once the Season is over. */
+export function submitDecisions(
+  season: Season,
+  fixtureId: string,
+  decisions: Decisions,
+): Season {
+  if (isSeasonComplete(season)) return season
+  return recordDecisions(season, fixtureId, decisions)
+}
+
+/** The Team ranked first in the final League Table, once all Matches are played. */
+export function getChampion(season: Season): LeagueTableRow | undefined {
+  if (!isSeasonComplete(season)) return undefined
+  return getLeagueTable(season)[0]
+}
+
+/** The Manager's record in the final League Table, once the Season is complete. */
+export function getManagerSeasonSummary(
+  season: Season,
+): ManagerSeasonSummary | undefined {
+  if (!isSeasonComplete(season)) return undefined
+  const table = getLeagueTable(season)
+  const rank = table.findIndex((row) => row.teamId === season.managerTeamId)
+  if (rank < 0) return undefined
+  const row = table[rank]
+  return {
+    teamId: row.teamId,
+    teamName: row.teamName,
+    rank: rank + 1,
+    played: row.played,
+    won: row.won,
+    tied: row.tied,
+    lost: row.lost,
+    noResults: row.noResults,
+    points: row.points,
+    netRunRate: row.netRunRate,
+    champion: rank === 0,
+  }
+}
+
 export function getManagerFixtures(season: Season): Fixture[] {
   return season.fixtures
     .filter((fixture) => involvesManager(season, fixture))
@@ -99,6 +154,7 @@ export function getWeekFixtures(season: Season): Fixture[] {
 }
 
 export function advanceWeek(season: Season): Season {
+  if (isSeasonComplete(season)) return season
   const weekFixtures = getWeekFixtures(season)
   if (weekFixtures.length === 0) return season
   for (const fixture of weekFixtures) {

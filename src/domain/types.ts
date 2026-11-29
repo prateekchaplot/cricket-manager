@@ -129,3 +129,17 @@ export interface LeagueTableRow {
   ballsBowled: number
   netRunRate: number
 }
+
+export interface ManagerSeasonSummary {
+  teamId: string
+  teamName: string
+  rank: number
+  played: number
+  won: number
+  tied: number
+  lost: number
+  noResults: number
+  points: number
+  netRunRate: number
+  champion: boolean
+}

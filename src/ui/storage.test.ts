@@ -3,11 +3,14 @@ import type { Decisions } from '../domain/types'
 import {
   advanceWeek,
   createGame,
+  getChampion,
   getCurrentFixture,
   getManagerTeam,
+  isSeasonComplete,
   listTeams,
   submitDecisions,
 } from '../engine/game'
+import { playWeeks } from '../engine/seasonCompletion.test'
 import { clearGame, loadGame, saveGame } from './storage'
 
 const STORAGE_KEY = 'cricket-manager:season:v1'
@@ -139,5 +142,20 @@ describe('Season storage', () => {
     )
 
     expect(loadGame()).toBeNull()
+  })
+
+  it('restores a completed Season unchanged and keeps it terminal', () => {
+    const season = playWeeks(
+      createGame('completed-reload-seed', listTeams()[0].id),
+      14,
+    )
+
+    saveGame(season)
+    const loaded = loadGame()
+
+    expect(loaded).toEqual(season)
+    expect(loaded && isSeasonComplete(loaded)).toBe(true)
+    expect(loaded && getChampion(loaded)?.teamId).toBe(getChampion(season)?.teamId)
+    expect(loaded && advanceWeek(loaded)).toEqual(loaded)
   })
 })

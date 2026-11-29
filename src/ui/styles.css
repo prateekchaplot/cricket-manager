@@ -285,3 +285,27 @@ legend {
   background: #eff6ff;
   font-weight: 600;
 }
+
+.champion-name {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #1e40af;
+}
+
+.season-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.season-stats dt {
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.season-stats dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.1rem;
+}

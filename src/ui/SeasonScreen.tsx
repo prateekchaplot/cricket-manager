@@ -8,10 +8,12 @@ import {
   getManagerFixtures,
   getManagerTeam,
   getWeekFixtures,
+  isSeasonComplete,
 } from '../engine/game'
 import { DecisionsPanel } from './DecisionsPanel'
 import { LeagueTable } from './LeagueTable'
 import { PostMatchSummary } from './PostMatchSummary'
+import { SeasonComplete } from './SeasonComplete'
 
 interface Props {
   season: Season
@@ -21,6 +23,7 @@ interface Props {
 
 export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
   const managerTeam = getManagerTeam(season)
+  const complete = isSeasonComplete(season)
   const current = getCurrentFixture(season)
   const fixtures = getManagerFixtures(season)
   const weekFixtures = getWeekFixtures(season)
@@ -33,6 +36,15 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
   const summaryFixture = summary
     ? season.fixtures.find((fixture) => fixture.id === summary.fixtureId)
     : undefined
+  const postMatchSummary =
+    summary && summaryFixture && showSummary ? (
+      <PostMatchSummary
+        season={season}
+        fixture={summaryFixture}
+        summary={summary}
+        onDismiss={() => setShowSummary(false)}
+      />
+    ) : null
 
   function advance() {
     try {
@@ -50,7 +62,7 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
         <div>
           <h1>{managerTeam.name}</h1>
           <p className="muted">
-            Season · Week {season.currentWeek} · Seed{' '}
+            {complete ? 'Season complete' : `Season · Week ${season.currentWeek}`} · Seed{' '}
             <code>{season.seed}</code>
           </p>
         </div>
@@ -67,68 +79,67 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
         </button>
       </header>
 
-      <section className="panel">
-        <h2>Current Fixture</h2>
-        {current ? (
-          <FixtureLine season={season} fixture={current} />
-        ) : (
-          <p className="muted">No Fixture scheduled this week.</p>
-        )}
-      </section>
+      {postMatchSummary}
 
-      {summary && summaryFixture && showSummary && (
-        <PostMatchSummary
-          season={season}
-          fixture={summaryFixture}
-          summary={summary}
-          onDismiss={() => setShowSummary(false)}
-        />
-      )}
-
-      {current && (
-        <DecisionsPanel
-          season={season}
-          fixture={current}
-          onSeasonChange={onSeasonChange}
-        />
-      )}
-
-      <section className="panel">
-        <h2>Advance the week</h2>
-        {weekFixtures.length === 0 ? (
-          <p className="muted">All Fixtures have been played.</p>
-        ) : (
-          <>
-            <p className="muted">
-              All {weekFixtures.length} Fixtures in Week {season.currentWeek} will be played.
-            </p>
-            {!decisionsSaved && (
-              <p className="muted small">Save your decisions before advancing.</p>
+      {complete ? (
+        <SeasonComplete season={season} />
+      ) : (
+        <>
+          <section className="panel">
+            <h2>Current Fixture</h2>
+            {current ? (
+              <FixtureLine season={season} fixture={current} />
+            ) : (
+              <p className="muted">No Fixture scheduled this week.</p>
             )}
-            {error && <p className="error" role="alert">{error}</p>}
-            <button type="button" disabled={!decisionsSaved} onClick={advance}>
-              Play week {season.currentWeek}
-            </button>
-          </>
-        )}
-      </section>
+          </section>
 
-      <LeagueTable season={season} />
+          {current && (
+            <DecisionsPanel
+              season={season}
+              fixture={current}
+              onSeasonChange={onSeasonChange}
+            />
+          )}
 
-      <section className="panel">
-        <h2>Full Fixture List</h2>
-        <ol className="fixtures">
-          {fixtures.map((fixture) => (
-            <li
-              key={fixture.id}
-              className={fixture.week === season.currentWeek ? 'current' : undefined}
-            >
-              <span className="week">Week {fixture.week}</span>
-              <FixtureLine season={season} fixture={fixture} />
-            </li>
-          ))}
-        </ol>
-      </section>
+          <section className="panel">
+            <h2>Advance the week</h2>
+            {weekFixtures.length === 0 ? (
+              <p className="muted">All Fixtures have been played.</p>
+            ) : (
+              <>
+                <p className="muted">
+                  All {weekFixtures.length} Fixtures in Week {season.currentWeek} will be played.
+                </p>
+                {!decisionsSaved && (
+                  <p className="muted small">Save your decisions before advancing.</p>
+                )}
+                {error && <p className="error" role="alert">{error}</p>}
+                <button type="button" disabled={!decisionsSaved} onClick={advance}>
+                  Play week {season.currentWeek}
+                </button>
+              </>
+            )}
+          </section>
+
+          <LeagueTable season={season} />
+
+          <section className="panel">
+            <h2>Full Fixture List</h2>
+            <ol className="fixtures">
+              {fixtures.map((fixture) => (
+                <li
+                  key={fixture.id}
+                  className={fixture.week === season.currentWeek ? 'current' : undefined}
+                >
+                  <span className="week">Week {fixture.week}</span>
+                  <FixtureLine season={season} fixture={fixture} />
+                </li>
+              ))}
+            </ol>
+          </section>
+        </>
+      )}
     </main>
   )
 }

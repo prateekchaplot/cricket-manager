@@ -5,7 +5,7 @@ interface Props {
   season: Season
 }
 
-function formatNetRunRate(value: number): string {
+export function formatNetRunRate(value: number): string {
   return `${value > 0 ? '+' : ''}${value.toFixed(2)}`
 }
 

@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] The Season reaches completion only after every Team has played all fourteen Fixtures.
-- [ ] The Champion is the Team ranked first in the final League Table.
-- [ ] The end-of-Season view shows the final League Table, the Champion and a performance summary for the Manager's Team.
-- [ ] The completed Season remains stable across a browser reload and cannot be advanced further.
-- [ ] No new Season, promotion, relegation or squad turnover is offered in v1.
+- [x] The Season reaches completion only after every Team has played all fourteen Fixtures.
+- [x] The Champion is the Team ranked first in the final League Table.
+- [x] The end-of-Season view shows the final League Table, the Champion and a performance summary for the Manager's Team.
+- [x] The completed Season remains stable across a browser reload and cannot be advanced further.
+- [x] No new Season, promotion, relegation or squad turnover is offered in v1.
