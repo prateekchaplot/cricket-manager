@@ -232,3 +232,46 @@ legend {
   color: #047857;
   font-weight: 600;
 }
+
+.summary h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.summary-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.result {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.result.loss {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.result.tie,
+.result.no-result {
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.performers,
+.moments {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.performers li,
+.moments li {
+  padding: 0.2rem 0;
+}

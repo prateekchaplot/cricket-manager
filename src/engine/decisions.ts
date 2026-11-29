@@ -24,9 +24,7 @@ export function submitDecisions(
     throw new Error(`Fixture ${fixtureId} does not involve the Manager Team`)
   }
 
-  validatePlayingXi(season, decisions)
-  validateTactics(decisions)
-  validateTraining(decisions)
+  validateDecisionsForTeam(season, season.managerTeamId, decisions)
 
   return {
     ...season,
@@ -36,7 +34,17 @@ export function submitDecisions(
   }
 }
 
-function validatePlayingXi(season: Season, decisions: Decisions): void {
+export function validateDecisionsForTeam(
+  season: Season,
+  teamId: string,
+  decisions: Decisions,
+): void {
+  validatePlayingXi(season, teamId, decisions)
+  validateTactics(decisions)
+  validateTraining(decisions)
+}
+
+function validatePlayingXi(season: Season, teamId: string, decisions: Decisions): void {
   const playingXi = decisions.playingXi
   if (!Array.isArray(playingXi) || playingXi.length !== 11) {
     throw new Error(
@@ -57,27 +65,27 @@ function validatePlayingXi(season: Season, decisions: Decisions): void {
   if (duplicates.size > 0) {
     throw new Error(
       `Playing XI contains duplicate Players: ${[...duplicates]
-        .map((id) => describePlayer(season, id))
+        .map((id) => describePlayer(season, teamId, id))
         .join(', ')}.`,
     )
   }
 
-  const manager = season.teams.find((team) => team.id === season.managerTeamId)
-  const squadIds = new Set(manager?.squad.map((player) => player.id) ?? [])
+  const team = season.teams.find((candidate) => candidate.id === teamId)
+  const squadIds = new Set(team?.squad.map((player) => player.id) ?? [])
   const outsiders = playingXi.filter((playerId) => !squadIds.has(playerId))
   if (outsiders.length > 0) {
+    const owner = teamId === season.managerTeamId ? "the Manager's" : `${team?.name ?? teamId}'s`
     throw new Error(
-      `Playing XI contains Players who are not in the Manager's Squad: ${outsiders
-        .map((id) => describePlayer(season, id))
+      `Playing XI contains Players who are not in ${owner} Squad: ${outsiders
+        .map((id) => describePlayer(season, teamId, id))
         .join(', ')}.`,
     )
   }
 }
 
-function describePlayer(season: Season, playerId: string): string {
-  const player = season.teams
-    .find((team) => team.id === season.managerTeamId)
-    ?.squad.find((candidate) => candidate.id === playerId)
+function describePlayer(season: Season, teamId: string, playerId: string): string {
+  const team = season.teams.find((candidate) => candidate.id === teamId)
+  const player = team?.squad.find((candidate) => candidate.id === playerId)
   return player ? `${player.name} (${playerId})` : playerId
 }
 

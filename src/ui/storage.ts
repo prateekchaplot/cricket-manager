@@ -1,6 +1,7 @@
 import {
   AGGRESSION_LEVELS,
   ATTRIBUTES,
+  RESULTS,
   TRAINING_FOCUSES,
 } from '../domain/types'
 import type {
@@ -113,8 +114,47 @@ function isSeason(value: unknown): value is Season {
       typeof fixture.week === 'number' &&
       teamIds.has(fixture.homeTeamId) &&
       teamIds.has(fixture.awayTeamId) &&
-      (fixture.decisions === undefined || isDecisions(fixture.decisions)),
+      (fixture.decisions === undefined || isDecisions(fixture.decisions)) &&
+      (fixture.summary === undefined || isMatchSummary(fixture.summary)),
   )
+}
+
+function isMatchSummary(value: unknown): boolean {
+  if (!value || typeof value !== 'object') return false
+  const summary = value as Record<string, unknown>
+  if (
+    typeof summary.fixtureId !== 'string' ||
+    !(RESULTS as readonly string[]).includes(summary.result as string) ||
+    typeof summary.resultNote !== 'string' ||
+    !Array.isArray(summary.innings) ||
+    summary.innings.length !== 2 ||
+    !summary.innings.every(
+      (innings) =>
+        !!innings &&
+        typeof innings.teamId === 'string' &&
+        typeof innings.runs === 'number' &&
+        typeof innings.wickets === 'number' &&
+        typeof innings.ballsFaced === 'number',
+    ) ||
+    !Array.isArray(summary.topPerformers) ||
+    !summary.topPerformers.every(
+      (performer) =>
+        !!performer &&
+        typeof performer.teamId === 'string' &&
+        typeof performer.playerId === 'string' &&
+        typeof performer.name === 'string' &&
+        typeof performer.stat === 'string',
+    ) ||
+    !Array.isArray(summary.keyMoments) ||
+    summary.keyMoments.length < 3 ||
+    summary.keyMoments.length > 5 ||
+    !summary.keyMoments.every(
+      (moment) => !!moment && typeof moment.description === 'string',
+    )
+  ) {
+    return false
+  }
+  return true
 }
 
 function isDecisions(value: unknown): value is Decisions {

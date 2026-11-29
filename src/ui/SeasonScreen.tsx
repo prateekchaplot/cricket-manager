@@ -1,10 +1,16 @@
+import { useState } from 'react'
 import type { Fixture, Season } from '../domain/types'
 import {
+  advanceWeek,
+  getDecisions,
   getCurrentFixture,
+  getLatestManagerSummary,
   getManagerFixtures,
   getManagerTeam,
+  getWeekFixtures,
 } from '../engine/game'
 import { DecisionsPanel } from './DecisionsPanel'
+import { PostMatchSummary } from './PostMatchSummary'
 
 interface Props {
   season: Season
@@ -16,6 +22,26 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
   const managerTeam = getManagerTeam(season)
   const current = getCurrentFixture(season)
   const fixtures = getManagerFixtures(season)
+  const weekFixtures = getWeekFixtures(season)
+  const decisionsSaved = current ? getDecisions(season, current.id) !== undefined : false
+
+  const [showSummary, setShowSummary] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const summary = getLatestManagerSummary(season)
+  const summaryFixture = summary
+    ? season.fixtures.find((fixture) => fixture.id === summary.fixtureId)
+    : undefined
+
+  function advance() {
+    try {
+      onSeasonChange(advanceWeek(season))
+      setShowSummary(true)
+      setError(null)
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : 'Could not advance the week')
+    }
+  }
 
   return (
     <main className="screen">
@@ -49,6 +75,15 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
         )}
       </section>
 
+      {summary && summaryFixture && showSummary && (
+        <PostMatchSummary
+          season={season}
+          fixture={summaryFixture}
+          summary={summary}
+          onDismiss={() => setShowSummary(false)}
+        />
+      )}
+
       {current && (
         <DecisionsPanel
           season={season}
@@ -56,6 +91,26 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
           onSeasonChange={onSeasonChange}
         />
       )}
+
+      <section className="panel">
+        <h2>Advance the week</h2>
+        {weekFixtures.length === 0 ? (
+          <p className="muted">All Fixtures have been played.</p>
+        ) : (
+          <>
+            <p className="muted">
+              All {weekFixtures.length} Fixtures in Week {season.currentWeek} will be played.
+            </p>
+            {!decisionsSaved && (
+              <p className="muted small">Save your decisions before advancing.</p>
+            )}
+            {error && <p className="error" role="alert">{error}</p>}
+            <button type="button" disabled={!decisionsSaved} onClick={advance}>
+              Play week {season.currentWeek}
+            </button>
+          </>
+        )}
+      </section>
 
       <section className="panel">
         <h2>Full Fixture List</h2>

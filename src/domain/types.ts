@@ -61,12 +61,48 @@ export interface Team extends TeamData {
   controlledBy: Control
 }
 
+export const RESULTS = ['win', 'loss', 'tie', 'no result'] as const
+export type Result = (typeof RESULTS)[number]
+
+export interface InningsTotal {
+  teamId: string
+  runs: number
+  wickets: number
+  ballsFaced: number
+}
+
+export interface Performer {
+  teamId: string
+  playerId: string
+  name: string
+  role: Role
+  kind: 'batting' | 'bowling'
+  stat: string
+}
+
+export interface KeyMoment {
+  description: string
+  teamId?: string
+  over?: number
+}
+
+export interface MatchSummary {
+  fixtureId: string
+  /** Result from the home Team's perspective; queries translate it for the Manager. */
+  result: Result
+  resultNote: string
+  innings: [InningsTotal, InningsTotal]
+  topPerformers: Performer[]
+  keyMoments: KeyMoment[]
+}
+
 export interface Fixture {
   id: string
   week: number
   homeTeamId: string
   awayTeamId: string
   decisions?: Decisions
+  summary?: MatchSummary
 }
 
 export interface Season {

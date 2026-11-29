@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Decisions } from '../domain/types'
 import {
+  advanceWeek,
   createGame,
   getCurrentFixture,
   getManagerTeam,
@@ -100,6 +101,42 @@ describe('Season storage', () => {
       ),
     }
     localStorage.setItem(STORAGE_KEY, JSON.stringify(withDecisions))
+
+    expect(loadGame()).toBeNull()
+  })
+
+  it('restores played Match summaries with the Season', () => {
+    const season = createGame('sim-reload-seed', listTeams()[0].id)
+    const fixture = getCurrentFixture(season)!
+    const xi = getManagerTeam(season).squad.slice(0, 11).map((player) => player.id)
+    const decisions: Decisions = {
+      playingXi: xi,
+      tactics: {
+        battingOrder: [...xi],
+        bowlingAttack: { openers: [xi[0], xi[1]], rotation: [xi[2], xi[3]] },
+        aggression: 'balanced',
+      },
+      training: 'batting',
+    }
+    const played = advanceWeek(submitDecisions(season, fixture.id, decisions))
+
+    saveGame(played)
+
+    expect(loadGame()).toEqual(played)
+  })
+
+  it('ignores saved data with a malformed Match summary', () => {
+    const season = createGame('sim-reload-seed', listTeams()[0].id)
+    const fixture = getCurrentFixture(season)!
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        ...season,
+        fixtures: season.fixtures.map((candidate) =>
+          candidate.id === fixture.id ? { ...candidate, summary: { result: 'win' } } : candidate,
+        ),
+      }),
+    )
 
     expect(loadGame()).toBeNull()
   })
