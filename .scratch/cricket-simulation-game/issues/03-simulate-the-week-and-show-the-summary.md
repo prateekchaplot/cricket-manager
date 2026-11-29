@@ -6,10 +6,10 @@
 
 **Status:** ready-for-agent
 
-- [ ] Advancing a week plays all Fixtures scheduled for that week, including those between two AI Teams.
-- [ ] Every AI Playing XI is valid under the same Playing XI rules, is chosen by Role and Attributes, and uses balanced Tactics.
-- [ ] Each simulated Match consists of two Innings of at most twenty overs, generated from Player Attributes and both Teams' Tactics, with an internal Scorecard consistent with the Result.
-- [ ] Given a seed and fixed decisions, replaying a Match produces the same Result and totals.
-- [ ] The post-match view shows the Result from the Manager's Team's perspective, both innings totals, top performers and three to five Key Moments.
-- [ ] The Simulation's generated outcomes are driven by Attributes and Tactics rather than fixed or random outcomes independent of them.
-- [ ] No ball-by-ball Scorecard is exposed through the game-engine interface or the UI.
+- [x] Advancing a week plays all Fixtures scheduled for that week, including those between two AI Teams.
+- [x] Every AI Playing XI is valid under the same Playing XI rules, is chosen by Role and Attributes, and uses balanced Tactics.
+- [x] Each simulated Match consists of two Innings of at most twenty overs, generated from Player Attributes and both Teams' Tactics, with an internal Scorecard consistent with the Result.
+- [x] Given a seed and fixed decisions, replaying a Match produces the same Result and totals.
+- [x] The post-match view shows the Result from the Manager's Team's perspective, both innings totals, top performers and three to five Key Moments.
+- [x] The Simulation's generated outcomes are driven by Attributes and Tactics rather than fixed or random outcomes independent of them.
+- [x] No ball-by-ball Scorecard is exposed through the game-engine interface or the UI.
