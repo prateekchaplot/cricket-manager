@@ -19,8 +19,17 @@ export function App() {
     setSeason(null)
   }
 
+  const changeSeason = (next: Season) => {
+    saveGame(next)
+    setSeason(next)
+  }
+
   return season ? (
-    <SeasonScreen season={season} onNewGame={startNewGame} />
+    <SeasonScreen
+      season={season}
+      onNewGame={startNewGame}
+      onSeasonChange={changeSeason}
+    />
   ) : (
     <NewGameScreen onStart={startGame} />
   )

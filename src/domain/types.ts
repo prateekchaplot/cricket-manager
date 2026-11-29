@@ -23,6 +23,29 @@ export interface Player {
 
 export type Squad = Player[]
 
+export const AGGRESSION_LEVELS = ['conservative', 'balanced', 'aggressive'] as const
+export type Aggression = (typeof AGGRESSION_LEVELS)[number]
+
+export const TRAINING_FOCUSES = ['batting', 'bowling', 'fielding', 'fitness'] as const
+export type TrainingFocus = (typeof TRAINING_FOCUSES)[number]
+
+export interface BowlingAttack {
+  openers: string[]
+  rotation: string[]
+}
+
+export interface Tactics {
+  battingOrder: string[]
+  bowlingAttack: BowlingAttack
+  aggression: Aggression
+}
+
+export interface Decisions {
+  playingXi: string[]
+  tactics: Tactics
+  training: TrainingFocus
+}
+
 export type Control = 'manager' | 'ai'
 
 export interface TeamData {
@@ -43,6 +66,7 @@ export interface Fixture {
   week: number
   homeTeamId: string
   awayTeamId: string
+  decisions?: Decisions
 }
 
 export interface Season {

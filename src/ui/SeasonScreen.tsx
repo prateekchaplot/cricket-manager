@@ -4,13 +4,15 @@ import {
   getManagerFixtures,
   getManagerTeam,
 } from '../engine/game'
+import { DecisionsPanel } from './DecisionsPanel'
 
 interface Props {
   season: Season
   onNewGame: () => void
+  onSeasonChange: (season: Season) => void
 }
 
-export function SeasonScreen({ season, onNewGame }: Props) {
+export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
   const managerTeam = getManagerTeam(season)
   const current = getCurrentFixture(season)
   const fixtures = getManagerFixtures(season)
@@ -46,6 +48,14 @@ export function SeasonScreen({ season, onNewGame }: Props) {
           <p className="muted">No Fixture scheduled this week.</p>
         )}
       </section>
+
+      {current && (
+        <DecisionsPanel
+          season={season}
+          fixture={current}
+          onSeasonChange={onSeasonChange}
+        />
+      )}
 
       <section className="panel">
         <h2>Full Fixture List</h2>

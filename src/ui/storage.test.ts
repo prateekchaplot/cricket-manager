@@ -1,5 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createGame, listTeams } from '../engine/game'
+import type { Decisions } from '../domain/types'
+import {
+  createGame,
+  getCurrentFixture,
+  getManagerTeam,
+  listTeams,
+  submitDecisions,
+} from '../engine/game'
 import { clearGame, loadGame, saveGame } from './storage'
 
 const STORAGE_KEY = 'cricket-manager:season:v1'
@@ -57,6 +64,42 @@ describe('Season storage', () => {
       STORAGE_KEY,
       JSON.stringify({ ...season, managerTeamId: 'not-a-team' }),
     )
+
+    expect(loadGame()).toBeNull()
+  })
+
+  it('restores saved decisions with the Season', () => {
+    const season = createGame('decisions-reload-seed', listTeams()[0].id)
+    const fixture = getCurrentFixture(season)!
+    const xi = getManagerTeam(season).squad.slice(0, 11).map((player) => player.id)
+    const decisions: Decisions = {
+      playingXi: xi,
+      tactics: {
+        battingOrder: [...xi],
+        bowlingAttack: { openers: [xi[0], xi[1]], rotation: [xi[2], xi[3]] },
+        aggression: 'aggressive',
+      },
+      training: 'fielding',
+    }
+    const updated = submitDecisions(season, fixture.id, decisions)
+
+    saveGame(updated)
+
+    expect(loadGame()).toEqual(updated)
+  })
+
+  it('ignores saved data with malformed decisions', () => {
+    const season = createGame('decisions-reload-seed', listTeams()[0].id)
+    const fixture = getCurrentFixture(season)!
+    const withDecisions = {
+      ...season,
+      fixtures: season.fixtures.map((candidate) =>
+        candidate.id === fixture.id
+          ? { ...candidate, decisions: { training: 'leadership' } }
+          : candidate,
+      ),
+    }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(withDecisions))
 
     expect(loadGame()).toBeNull()
   })

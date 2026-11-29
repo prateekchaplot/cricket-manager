@@ -3,6 +3,7 @@ import { generateFixtures, generateSquad, listTeams } from './generateSeason'
 import { createRng } from './rng'
 
 export { listTeams } from './generateSeason'
+export { getDecisions, submitDecisions } from './decisions'
 
 export function createGame(seed: string, managerTeamId: string): Season {
   if (!seed.trim()) {

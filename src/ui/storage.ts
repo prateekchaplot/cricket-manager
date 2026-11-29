@@ -1,5 +1,16 @@
-import { ATTRIBUTES } from '../domain/types'
-import type { Season } from '../domain/types'
+import {
+  AGGRESSION_LEVELS,
+  ATTRIBUTES,
+  TRAINING_FOCUSES,
+} from '../domain/types'
+import type {
+  Aggression,
+  BowlingAttack,
+  Decisions,
+  Season,
+  Tactics,
+  TrainingFocus,
+} from '../domain/types'
 
 const STORAGE_KEY = 'cricket-manager:season:v1'
 
@@ -101,6 +112,42 @@ function isSeason(value: unknown): value is Season {
       typeof fixture.id === 'string' &&
       typeof fixture.week === 'number' &&
       teamIds.has(fixture.homeTeamId) &&
-      teamIds.has(fixture.awayTeamId),
+      teamIds.has(fixture.awayTeamId) &&
+      (fixture.decisions === undefined || isDecisions(fixture.decisions)),
   )
+}
+
+function isDecisions(value: unknown): value is Decisions {
+  if (!value || typeof value !== 'object') {
+    return false
+  }
+
+  const decisions = value as Partial<Decisions>
+  if (!isStringArray(decisions.playingXi)) {
+    return false
+  }
+
+  const tactics = decisions.tactics as Partial<Tactics> | undefined
+  if (!tactics || typeof tactics !== 'object' || !isStringArray(tactics.battingOrder)) {
+    return false
+  }
+
+  const attack = tactics.bowlingAttack as Partial<BowlingAttack> | undefined
+  if (
+    !attack ||
+    typeof attack !== 'object' ||
+    !isStringArray(attack.openers) ||
+    !isStringArray(attack.rotation)
+  ) {
+    return false
+  }
+
+  return (
+    AGGRESSION_LEVELS.includes(tactics.aggression as Aggression) &&
+    TRAINING_FOCUSES.includes(decisions.training as TrainingFocus)
+  )
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string')
 }
