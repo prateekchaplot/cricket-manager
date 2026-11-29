@@ -1,0 +1,3 @@
+# Save decisions and advance the week stay separate
+
+"Save decisions" remains a distinct action from "Play week N"; advancing stays disabled until decisions are saved. Combining them would remove a click and was considered during the UI redesign. It was rejected because the two-step contract is a deliberate guard against accidentally simulating a week with half-made decisions, the engine validates decisions on save, and the game's spec and manual smoke checks are built around the two steps. The UI reduces friction instead by grouping the two actions into one visible action bar and putting the decision controls into steps.

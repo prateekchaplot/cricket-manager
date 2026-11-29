@@ -15,6 +15,7 @@ export function LeagueTable({ season }: Props) {
   return (
     <section className="panel">
       <h2>League Table</h2>
+      <div className="table-scroll">
       <table className="league-table">
         <thead>
           <tr>
@@ -37,7 +38,17 @@ export function LeagueTable({ season }: Props) {
             >
               <td>{index + 1}</td>
               <td>
-                {row.teamName}
+                <span className="team-chip">
+                  <span
+                    className="dot"
+                    style={{
+                      backgroundColor: season.teams.find((team) => team.id === row.teamId)
+                        ?.colour,
+                    }}
+                    aria-hidden="true"
+                  />
+                  {row.teamName}
+                </span>
                 {row.teamId === season.managerTeamId && (
                   <span className="muted"> (you)</span>
                 )}
@@ -53,6 +64,7 @@ export function LeagueTable({ season }: Props) {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   )
 }
