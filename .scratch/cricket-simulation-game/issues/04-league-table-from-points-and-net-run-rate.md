@@ -6,8 +6,8 @@
 
 **Status:** ready-for-agent
 
-- [ ] A win awards three Points to the winner and none to the loser; a tie or no result awards one Point to each Team.
-- [ ] Net Run Rate is calculated from runs scored, runs conceded, overs faced and overs bowled across completed Matches.
-- [ ] The League Table ranks Teams by Points, then by Net Run Rate.
-- [ ] A Match ending with level totals is recorded as a Tie without a super over.
-- [ ] The Manager can view the League Table before the Season ends and after each week of Matches.
+- [x] A win awards three Points to the winner and none to the loser; a tie or no result awards one Point to each Team.
+- [x] Net Run Rate is calculated from runs scored, runs conceded, overs faced and overs bowled across completed Matches.
+- [x] The League Table ranks Teams by Points, then by Net Run Rate.
+- [x] A Match ending with level totals is recorded as a Tie without a super over.
+- [x] The Manager can view the League Table before the Season ends and after each week of Matches.

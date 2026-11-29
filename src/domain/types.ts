@@ -113,3 +113,19 @@ export interface Season {
   fixtures: Fixture[]
   currentWeek: number
 }
+
+export interface LeagueTableRow {
+  teamId: string
+  teamName: string
+  played: number
+  won: number
+  tied: number
+  lost: number
+  noResults: number
+  points: number
+  runsScored: number
+  runsConceded: number
+  ballsFaced: number
+  ballsBowled: number
+  netRunRate: number
+}

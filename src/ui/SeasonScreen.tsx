@@ -10,6 +10,7 @@ import {
   getWeekFixtures,
 } from '../engine/game'
 import { DecisionsPanel } from './DecisionsPanel'
+import { LeagueTable } from './LeagueTable'
 import { PostMatchSummary } from './PostMatchSummary'
 
 interface Props {
@@ -111,6 +112,8 @@ export function SeasonScreen({ season, onNewGame, onSeasonChange }: Props) {
           </>
         )}
       </section>
+
+      <LeagueTable season={season} />
 
       <section className="panel">
         <h2>Full Fixture List</h2>

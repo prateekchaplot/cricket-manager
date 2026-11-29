@@ -7,6 +7,7 @@ import { simulateMatch } from './simulation'
 
 export { listTeams } from './generateSeason'
 export { getDecisions, submitDecisions } from './decisions'
+export { getLeagueTable } from './leagueTable'
 
 export function createGame(seed: string, managerTeamId: string): Season {
   if (!seed.trim()) {

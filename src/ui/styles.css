@@ -275,3 +275,13 @@ legend {
 .moments li {
   padding: 0.2rem 0;
 }
+
+.league-table th:not(:nth-child(2)),
+.league-table td:not(:nth-child(2)) {
+  text-align: right;
+}
+
+.league-table .manager-row {
+  background: #eff6ff;
+  font-weight: 600;
+}
