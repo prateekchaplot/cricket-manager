@@ -1,3 +1,3 @@
 # cricket-manager
 
-A cricket team management application.
+A cricket team management simulation game.
