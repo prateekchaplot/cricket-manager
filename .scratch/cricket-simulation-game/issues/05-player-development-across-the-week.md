@@ -6,9 +6,9 @@
 
 **Status:** ready-for-agent
 
-- [ ] A week of Training on a focus gradually raises the matching Attribute for the Players it applies to.
-- [ ] Attribute growth never takes a Player above their Potential, and is smaller for older Players.
-- [ ] Form after a Match reflects that Player's contribution to it.
-- [ ] Fitness falls as Players play Matches and rises when Training targets Fitness.
-- [ ] Updated Attributes are visible in the Squad view after the week is advanced.
-- [ ] No injury events or injury status are produced in v1.
+- [x] A week of Training on a focus gradually raises the matching Attribute for the Players it applies to.
+- [x] Attribute growth never takes a Player above their Potential, and is smaller for older Players.
+- [x] Form after a Match reflects that Player's contribution to it.
+- [x] Fitness falls as Players play Matches and rises when Training targets Fitness.
+- [x] Updated Attributes are visible in the Squad view after the week is advanced.
+- [x] No injury events or injury status are produced in v1.

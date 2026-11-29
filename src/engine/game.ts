@@ -1,6 +1,16 @@
-import type { Decisions, Fixture, MatchSummary, Result, Season, Team } from '../domain/types'
+import type {
+  Decisions,
+  Fixture,
+  MatchSummary,
+  Result,
+  Season,
+  Team,
+  TrainingFocus,
+} from '../domain/types'
 import { chooseAiDecisions } from './ai'
 import { validateDecisionsForTeam } from './decisions'
+import { developSquads } from './development'
+import type { MatchContext } from './development'
 import { generateFixtures, generateSquad, listTeams } from './generateSeason'
 import { createRng } from './rng'
 import { simulateMatch } from './simulation'
@@ -98,6 +108,8 @@ export function advanceWeek(season: Season): Season {
   }
 
   const summaries = new Map<string, MatchSummary>()
+  const matches: MatchContext[] = []
+  const trainingByTeam = new Map<string, TrainingFocus>()
   for (const fixture of weekFixtures) {
     const home = getTeam(season, fixture.homeTeamId)
     const away = getTeam(season, fixture.awayTeamId)
@@ -105,8 +117,10 @@ export function advanceWeek(season: Season): Season {
     const awayDecisions = getTeamDecisions(season, fixture.id, away.id)
     validateDecisionsForTeam(season, home.id, homeDecisions)
     validateDecisionsForTeam(season, away.id, awayDecisions)
+    trainingByTeam.set(home.id, homeDecisions.training)
+    trainingByTeam.set(away.id, awayDecisions.training)
 
-    const { summary } = simulateMatch({
+    const { summary, scorecard } = simulateMatch({
       fixtureId: fixture.id,
       home,
       away,
@@ -114,6 +128,7 @@ export function advanceWeek(season: Season): Season {
       awayDecisions,
       rng: createRng(`${season.seed}:fixture:${fixture.id}`),
     })
+    matches.push({ home, away, homeDecisions, awayDecisions, scorecard })
     summaries.set(
       fixture.id,
       fixture.awayTeamId === season.managerTeamId
@@ -125,6 +140,12 @@ export function advanceWeek(season: Season): Season {
   return {
     ...season,
     currentWeek: season.currentWeek + 1,
+    teams: developSquads(
+      season,
+      matches,
+      trainingByTeam,
+      createRng(`${season.seed}:development:${season.currentWeek}`),
+    ),
     fixtures: season.fixtures.map((fixture) => {
       const summary = summaries.get(fixture.id)
       return summary ? { ...fixture, summary } : fixture

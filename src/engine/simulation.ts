@@ -34,6 +34,42 @@ export interface Scorecard {
   innings: [InningsScorecard, InningsScorecard]
 }
 
+export interface PlayerContribution {
+  runs: number
+  ballsFaced: number
+  wickets: number
+  runsConceded: number
+  ballsBowled: number
+}
+
+/** Per-Player Match contribution, used internally to update Form. */
+export function playerContributions(scorecard: Scorecard): Map<string, PlayerContribution> {
+  const contributions = new Map<string, PlayerContribution>()
+  const empty = (): PlayerContribution => ({
+    runs: 0,
+    ballsFaced: 0,
+    wickets: 0,
+    runsConceded: 0,
+    ballsBowled: 0,
+  })
+
+  for (const innings of scorecard.innings) {
+    for (const ball of innings.balls) {
+      const batter = contributions.get(ball.batterId) ?? empty()
+      batter.runs += ball.runs
+      batter.ballsFaced += 1
+      contributions.set(ball.batterId, batter)
+
+      const bowler = contributions.get(ball.bowlerId) ?? empty()
+      bowler.runsConceded += ball.runs
+      bowler.ballsBowled += 1
+      if (ball.wicket) bowler.wickets += 1
+      contributions.set(ball.bowlerId, bowler)
+    }
+  }
+  return contributions
+}
+
 export interface MatchInput {
   fixtureId: string
   home: Team
